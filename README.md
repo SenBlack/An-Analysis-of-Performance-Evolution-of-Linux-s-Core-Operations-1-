@@ -153,11 +153,28 @@ After finishing all 3 runs on one kernel, reboot and switch to the other kernel 
 The LEBench source code is from [https://github.com/LinuxPerfStudy/LEBench](https://github.com/LinuxPerfStudy/LEBench) at commit `6aa7801a107d26e45eb65c7d827c7ea08059a3d3`. 
 
 ## Fifth Week(11/30- 12/6)
-Over the five weeks, we completed the basic reproduction of the SOSP 2019 paper *An Analysis of Performance Evolution of Linux's Core Operations*.
+This week, we conducted ablation experiments to verify the performance impact of two kernel modifications.
 
-## What we have accomplished
-- Built the test environment, ran LEBench on two selected Linux kernel versions
-- Collected raw latency data, generated the comparison table, and analyzed the performance trend of kernel core operations
+1. Disabled the cgroup memory controller and evaluated the **big fork** benchmark. The reproduced result shows **18% faster**, while the original paper reports **21% faster**.
+2. Modified the kernel parameter `fault_around_bytes` and evaluated the **big page fault** benchmark. Our reproduction achieves **52% faster**, compared with **62.5% faster** in the original paper.
+Both experiments successfully reproduce the performance trend of the paper, with a small gap between our results and the paper’s reported speedup.
+
+| What we changed | Test | Paper | Ours |
+| ---- | ---- | ---- | ---- |
+| cgroup memory controller off | big fork | 21% faster | 18% faster |
+| fault_around_bytes changed | big page fault | 62.5% faster | 52% faster |
+
+## Our results
+Lack cgroup:
+Original:
+<img width="272" height="119" alt="image" src="https://github.com/user-attachments/assets/d80b1064-e5b6-4b4b-826c-a07dc7f65208" />  
+Our: <img width="264" height="116" alt="image" src="https://github.com/user-attachments/assets/c1c97303-c239-49d9-9c7e-e2e8f882b4ae" />
+
+Lack fault:
+Original:
+<img width="350" height="40" alt="image" src="https://github.com/user-attachments/assets/5574674b-f2a0-4615-961f-7ff6e0d87802" />  
+Our: <img width="349" height="44" alt="image" src="https://github.com/user-attachments/assets/195111d7-98e5-46a0-80ba-20a79afb54b3" />
+
 
 ## Key takeaways
 - Newer Linux kernels do not always deliver better performance. Security patches and new features introduce extra overhead on basic kernel primitives
