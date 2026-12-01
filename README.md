@@ -151,3 +151,18 @@ Remember to rename and back up the CSV before running the benchmark again, other
 After finishing all 3 runs on one kernel, reboot and switch to the other kernel version, repeat the commands above. 
 
 The LEBench source code is from [https://github.com/LinuxPerfStudy/LEBench](https://github.com/LinuxPerfStudy/LEBench) at commit `6aa7801a107d26e45eb65c7d827c7ea08059a3d3`. 
+
+## Fifth Week(11/30- 12/6)
+Over the five weeks, we completed the basic reproduction of the SOSP 2019 paper *An Analysis of Performance Evolution of Linux's Core Operations*.
+
+## What we have accomplished
+- Built the test environment, ran LEBench on two selected Linux kernel versions
+- Collected raw latency data, generated the comparison table, and analyzed the performance trend of kernel core operations
+
+## Key takeaways
+- Newer Linux kernels do not always deliver better performance. Security patches and new features introduce extra overhead on basic kernel primitives
+- Microbenchmark and macrobenchmark complement each other: micro tests locate the exact slowdown, macro tests verify whether the trend holds in real applications
+- Reproducing system papers requires careful control of the test environment. Virtualization, CPU frequency scaling and background workloads can bring measurement noise
+
+## Reflection
+The reproduction process helped us connect the theory learned in the OS class with real kernel performance evaluation. We also learned how to design reliable benchmark experiments and avoid measurement bias.
