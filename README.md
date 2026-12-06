@@ -65,6 +65,13 @@ All related artifacts are organized under `week4/`. This folder includes `reprod
 > kbest mean ± sample standard deviation, unit: second (s)
 > Kernels: Linux 3.0.0-12-generic, Linux 4.0.5, Linux 4.15.0，we run each version three times
 > N/A = test result not available
+> ## Calculation Method
+1. We run LEBench **three independent times** on each kernel version.
+2. For each run, we extract the `kbest` latency value reported by LEBench.
+   - LEBench's kbest filter picks stable, low-noise measurements by checking adjacent values within a 5% tolerance, to avoid background workload interference.
+3. **Mean**: arithmetic average of the three kbest values.
+4. **Standard deviation**: sample standard deviation (divide by `n-1`, unbiased estimator for small sample size, n = 3).
+5. Missing entries (N/A / —) mean we did not capture those test outputs in our experiment.
 
 | Test Operation | Linux 3.0.0-12-generic | Linux 4.0.5 | Linux 4.15.0 |
 |---|---|---|---|
