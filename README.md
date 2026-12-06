@@ -53,7 +53,7 @@ The script is `week3/reproducibility_check.py`. The report is `week3/reproducibi
 
 ## Fourth week (11/23-11/29)
 
-范博睿（1240021391）is responsible for this week's work. This week we focused on comparing system call latency between Linux 4.0.5 and Linux 4.15.0-112, using an Ubuntu virtual machine running inside UTM on Apple M3 hardware. We executed and documented this part of the reproduction work. We followed the LEBench workflow from the original SOSP 2019 paper and ran the OS_Eval benchmark on both kernel versions separately. Each kernel produces raw measurement data saved as CSV files, which record test names, kbest latency, average latency, maximum latency and sample counts.
+范博睿（1240021391）is responsible for this week's work. This week we focused on comparing system call latency Linux 3.0, Linux 4.0.5 and Linux 4.15.0, using an Ubuntu virtual machine running inside UTM on Apple M3 hardware. We executed and documented this part of the reproduction work. We followed the LEBench workflow from the original SOSP 2019 paper and ran the OS_Eval benchmark on both kernel versions separately. Each kernel produces raw measurement data saved as CSV files, which record test names, kbest latency, average latency, maximum latency and sample counts.
 
 We implemented one supporting Python scripts. `compare4.0vs4.15.py` loads the CSV results from the two kernels, aligns the benchmark tests, extracts kbest latency and calculates the ratio defined as latency_4.15 / latency_4.0.5. A ratio greater than 1 means the operation becomes slower in 4.15, while a ratio below 1 indicates performance improvement. 
 
