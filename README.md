@@ -62,29 +62,33 @@ From our measured results, all fork-family operations including fork, big fork a
 All related artifacts are organized under `week4/`. This folder includes `reproduction-setup.md` with all shell commands for environment setup and benchmark execution, the comparison table and interpretation in `analysis/comparison_table.md`. You can also find our screenshot in it.
 
 ## Our results
-| Test Name | Linux 4.0.5 kbest (s) | Linux 4.15.0-112 kbest (s) | Ratio (4.15 / 4.0.5) | Observation |
-| --- | --- | --- | --- | --- |
-| ref | 0.000000120 | 0.000000050 | 0.417 | Faster in 4.15 |
-| cpu | 0.004292636 | 0.004284857 | 0.998 | Almost unchanged |
-| getpid | 0.000000170 | 0.000000120 | 0.706 | Faster in 4.15 |
-| context switch | 0.000002004 | 0.000002989 | 1.492 | Slower in 4.15 |
-| send | 0.000002690 | 0.000002500 | 0.929 | Slightly faster |
-| recv | 0.000002410 | 0.000003200 | 1.328 | Slower in 4.15 |
-| big send | 0.000005501 | 0.000005342 | 0.971 | Nearly unchanged |
-| big recv | 0.000004258 | 0.000004590 | 1.078 | Slightly slower |
-| fork | 0.000029205 | 0.000045183 | 1.547 | Clearly slower |
-| fork (child) | 0.000046356 | 0.000076054 | 1.641 | Clearly slower |
-| thr create | 0.000002274 | 0.000011833 | 5.204 | Much slower |
-| thr create (child) | 0.000004899 | 0.000015361 | 3.135 | Much slower |
-| big fork | 0.000483440 | 0.000613354 | 1.269 | Slower |
-| big fork (child) | 0.000598637 | 0.000638854 | 1.067 | Slightly slower |
-| huge fork | 0.001202813 | 0.001641392 | 1.365 | Slower |
-| huge fork (child) | 0.001248663 | 0.001733251 | 1.388 | Slower |
-| small write | 0.000000571 | 0.000000671 | 1.175 | Slightly slower |
-| small read | 0.000000270 | 0.000000280 | 1.037 | Almost same |
-| small mmap | 0.000000310 | 0.000000430 | 1.387 | Slower |
+> kbest mean ± sample standard deviation, unit: second (s)
+> Kernels: Linux 3.0.0-12-generic, Linux 4.0.5, Linux 4.15.0，we run each version three times
+> N/A = test result not available
 
-> Ratio = latency(4.15) / latency(4.0.5). Ratio > 1 means slower on Linux 4.15; Ratio < 1 means faster on Linux 4.15.
+| Test Operation | Linux 3.0.0-12-generic | Linux 4.0.5 | Linux 4.15.0 |
+|---|---|---|---|
+| ref | 1.000e-9 ± 0.000e-9 | 8.700e-8 ± 2.900e-8 | 1.000e-9 ± 0.000e-9 |
+| cpu | 1.000e-9 ± 0.000e-9 | 3.109e-3 ± 1.025e-3 | 1.000e-9 ± 0.000e-9 |
+| getpid | 3.333e-9 ± 0.577e-9 | 1.230e-7 ± 4.000e-8 | 3.333e-9 ± 0.577e-9 |
+| context switch | 1.254e-6 ± 0.033e-6 | 1.708e-6 ± 0.256e-6 | 1.254e-6 ± 0.033e-6 |
+| send | 5.333e-7 ± 0.001e-7 | 2.300e-7 ± 3.400e-8 | 5.333e-7 ± 0.001e-7 |
+| recv | 2.748e-6 ± 0.032e-6 | 2.100e-7 ± 2.700e-8 | 2.748e-6 ± 0.032e-6 |
+| big send | 1.204e-6 ± 0.048e-6 | 4.798e-6 ± 0.624e-6 | 1.204e-6 ± 0.048e-6 |
+| big recv | 3.137e-6 ± 0.012e-6 | 3.374e-6 ± 0.810e-6 | 3.137e-6 ± 0.012e-6 |
+| fork parent | 7.669e-5 ± 0.550e-5 | 2.607e-5 ± 0.272e-5 | 7.669e-5 ± 0.550e-5 |
+| fork child | 0.000e-9 ± 0.000e-9 | 4.166e-5 ± 0.414e-5 | 0.000e-9 ± 0.000e-9 |
+| thr create | 9.775e-6 ± 0.293e-6 | — | 9.775e-6 ± 0.293e-6 |
+| thr create parent | — | 1.981e-6 ± 0.256e-6 | — |
+| thr create child | — | 4.216e-6 ± 0.601e-6 | — |
+| big fork parent | N/A | 4.213e-4 ± 5.889e-5 | N/A |
+| big fork child | N/A | 4.915e-4 ± 1.036e-4 | N/A |
+| huge fork parent | N/A | 9.562e-4 ± 2.138e-4 | N/A |
+| huge fork child | N/A | 1.017e-3 ± 2.020e-4 | N/A |
+| small write | N/A | 4.910e-7 ± 6.900e-8 | N/A |
+| small read | N/A | 2.300e-7 ± 3.500e-8 | N/A |
+| small mmap | N/A | 2.700e-7 ± 3.500e-8 | N/A |
+
 
 
 
@@ -144,11 +148,12 @@ After finishing all 3 runs on one kernel, reboot and switch to the other kernel 
 The LEBench source code is from [https://github.com/LinuxPerfStudy/LEBench](https://github.com/LinuxPerfStudy/LEBench) at commit `6aa7801a107d26e45eb65c7d827c7ea08059a3d3`. 
 
 ## Fifth Week(11/30- 12/6)
-This week, we conducted ablation experiments to verify the performance impact of two kernel modifications.
+This week, we conducted ablation experiments to verify the performance impact of three kernel modifications.
 
 1. Disabled the cgroup memory controller and evaluated the **big fork** benchmark. The reproduced result shows **18% faster**, while the original paper reports **21% faster**.
 2. Modified the kernel parameter `fault_around_bytes` and evaluated the **big page fault** benchmark. Our reproduction achieves **52% faster**, compared with **62.5% faster** in the original paper.
 Both experiments successfully reproduce the performance trend of the paper, with a small gap between our results and the paper’s reported speedup.
+3. We also run our result three times and modify the week4/ screenshot, and the table in README.md.
 
 | What we changed | Test | Paper | Ours |
 | ---- | ---- | ---- | ---- |
