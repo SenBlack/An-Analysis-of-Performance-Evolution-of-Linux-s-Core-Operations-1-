@@ -59,7 +59,7 @@ We implemented one supporting Python scripts. `compare4.0vs4.15.py` loads the CS
 
 From our measured results, all fork-family operations including fork, big fork and huge fork show higher latency on Linux 4.15. This matches the paper’s argument that new security mitigations and additional memory accounting logic introduce runtime overhead. In contrast, thread creation shows a noticeable speedup, and lightweight system calls such as getpid also gain minor latency reduction from kernel-side optimizations. Context switch and socket primitives like send and recv have mixed results.
 
-All related artifacts are organized under `week4/`. This folder includes `reproduction-setup.md` with all shell commands for environment setup and benchmark execution, the comparison table and interpretation in `analysis/comparison_table.md`.
+All related artifacts are organized under `week4/`. This folder includes `reproduction-setup.md` with all shell commands for environment setup and benchmark execution, the comparison table and interpretation in `analysis/comparison_table.md`. You can also find our screenshot in it.
 
 ## Our results
 | Test Name | Linux 4.0.5 kbest (s) | Linux 4.15.0-112 kbest (s) | Ratio (4.15 / 4.0.5) | Observation |
@@ -86,16 +86,7 @@ All related artifacts are organized under `week4/`. This folder includes `reprod
 
 > Ratio = latency(4.15) / latency(4.0.5). Ratio > 1 means slower on Linux 4.15; Ratio < 1 means faster on Linux 4.15.
 
-4.15:
 
-
-<img width="402" height="389" alt="截屏2026-11-26 23 49 04" src="https://github.com/user-attachments/assets/1dadc778-aed5-4912-872a-75d8c4481c93" />
-<img width="402" height="445" alt="截屏2026-11-26 23 49 16" src="https://github.com/user-attachments/assets/4b82f772-a112-4ffa-9433-27406f1003a5" />
-
-4.0:
-
-<img width="418" height="403" alt="截屏2026-11-26 23 08 30" src="https://github.com/user-attachments/assets/a7554960-1604-4a2d-9bf2-afd5d3c26fee" />
-<img width="396" height="445" alt="截屏2026-11-26 23 53 10" src="https://github.com/user-attachments/assets/b2d3649c-3f48-4f97-9607-1378a64823fb" />
 
 
 
